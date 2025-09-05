@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensionamento de Rede - Calculadora</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌐 Dimensionamento de Rede</h1>
+            <p>Ferramentas para cálculo e planejamento de infraestrutura de rede</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-button active" onclick="showTab('bandwidth')">Largura de Banda</button>
+            <button class="tab-button" onclick="showTab('ip')">Endereçamento IP</button>
+            <button class="tab-button" onclick="showTab('equipment')">Equipamentos</button>
+            <button class="tab-button" onclick="showTab('guide')">Guia</button>
+        </nav>
+
+        <!-- Calculadora de Largura de Banda -->
+        <div id="bandwidth" class="tab-content active">
+            <h2>📊 Calculadora de Largura de Banda</h2>
+            <div class="calculator-section">
+                <div class="input-group">
+                    <label for="users">Número de Usuários:</label>
+                    <input type="number" id="users" placeholder="Ex: 50" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="usage-type">Tipo de Uso:</label>
+                    <select id="usage-type">
+                        <option value="light">Leve (Email, navegação básica)</option>
+                        <option value="medium">Médio (Streaming, downloads)</option>
+                        <option value="heavy">Pesado (Videoconferência, cloud)</option>
+                        <option value="enterprise">Empresarial (Servidores, backup)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="peak-factor">Fator de Pico (%):</label>
+                    <input type="number" id="peak-factor" placeholder="80" min="1" max="100" value="80">
+                </div>
+                <button onclick="calculateBandwidth()" class="calc-button">Calcular Largura de Banda</button>
+                <div id="bandwidth-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Calculadora de IP -->
+        <div id="ip" class="tab-content">
+            <h2>🔢 Calculadora de Endereçamento IP</h2>
+            <div class="calculator-section">
+                <div class="input-group">
+                    <label for="network-ip">Rede Base (IP/CIDR):</label>
+                    <input type="text" id="network-ip" placeholder="Ex: 192.168.1.0/24">
+                </div>
+                <div class="input-group">
+                    <label for="subnets">Número de Sub-redes:</label>
+                    <input type="number" id="subnets" placeholder="Ex: 4" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="hosts-per-subnet">Hosts por Sub-rede:</label>
+                    <input type="number" id="hosts-per-subnet" placeholder="Ex: 30" min="1">
+                </div>
+                <button onclick="calculateSubnets()" class="calc-button">Calcular Sub-redes</button>
+                <div id="ip-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Calculadora de Equipamentos -->
+        <div id="equipment" class="tab-content">
+            <h2>🖥️ Dimensionamento de Equipamentos</h2>
+            <div class="calculator-section">
+                <div class="input-group">
+                    <label for="area-size">Área a Cobrir (m²):</label>
+                    <input type="number" id="area-size" placeholder="Ex: 500" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="device-count">Número de Dispositivos:</label>
+                    <input type="number" id="device-count" placeholder="Ex: 100" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="network-type">Tipo de Rede:</label>
+                    <select id="network-type">
+                        <option value="office">Escritório</option>
+                        <option value="warehouse">Galpão/Armazém</option>
+                        <option value="retail">Varejo</option>
+                        <option value="education">Educacional</option>
+                    </select>
+                </div>
+                <button onclick="calculateEquipment()" class="calc-button">Calcular Equipamentos</button>
+                <div id="equipment-result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- Guia de Dimensionamento -->
+        <div id="guide" class="tab-content">
+            <h2>📚 Guia de Dimensionamento</h2>
+            <div class="guide-section">
+                <h3>🎯 Passos para Dimensionamento</h3>
+                <ol>
+                    <li><strong>Levantamento de Requisitos:</strong> Identifique o número de usuários, tipos de aplicações e necessidades específicas.</li>
+                    <li><strong>Cálculo de Largura de Banda:</strong> Determine a capacidade necessária baseada no uso esperado.</li>
+                    <li><strong>Planejamento de Endereçamento:</strong> Defina a estrutura de IPs e sub-redes.</li>
+                    <li><strong>Seleção de Equipamentos:</strong> Escolha switches, roteadores e access points adequados.</li>
+                    <li><strong>Topologia de Rede:</strong> Desenhe a arquitetura física e lógica.</li>
+                </ol>
+
+                <h3>📋 Checklist de Dimensionamento</h3>
+                <ul>
+                    <li>✅ Número total de usuários/dispositivos</li>
+                    <li>✅ Tipos de aplicações utilizadas</li>
+                    <li>✅ Requisitos de largura de banda</li>
+                    <li>✅ Estrutura física do ambiente</li>
+                    <li>✅ Necessidades de segurança</li>
+                    <li>✅ Plano de crescimento futuro</li>
+                    <li>✅ Orçamento disponível</li>
+                </ul>
+
+                <h3>⚡ Dicas Importantes</h3>
+                <div class="tips">
+                    <p><strong>Redundância:</strong> Sempre planeje redundância para links críticos.</p>
+                    <p><strong>Escalabilidade:</strong> Dimensione com 30-50% de margem para crescimento.</p>
+                    <p><strong>QoS:</strong> Considere implementar Quality of Service para aplicações críticas.</p>
+                    <p><strong>Segurança:</strong> Inclua firewalls e segmentação de rede no projeto.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
